@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تحقق من تقرير الإجازة | صحتي</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: #fff; color: #333; }
+
+    /* ================= Header ================= */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .menu-icon { cursor: pointer; order: 1; }
+    .menu-icon svg { width: 26px; height: 26px; fill: #6FAED9; }
+    .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; order: 2; }
+    .logo-en { font-size: 14px; color: #666; }
+    .logo-mark {
+      width: 24px;
+      height: 24px;
+      border-right: 4px solid #6FAED9;
+      border-bottom: 4px solid #6FAED9;
+      transform: rotate(45deg);
+    }
+
+    /* ================= Side Menu ================= */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 260px;
+      height: 100%;
+      background: #2F6FB2;
+      color: #fff;
+      padding: 20px;
+      transition: .3s;
+      z-index: 1001;
+    }
+    .side-menu.active { left: 0; }
+    .side-menu h3 { margin-bottom: 20px; }
+    .side-menu ul { list-style: none; padding: 0; }
+    .side-menu li { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.3); cursor: pointer; }
+
+    /* ================= Overlay ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 1000;
+    }
+    .overlay.active {
+      display: block;
+    }
+
+    /* ================= Main ================= */
+    .container {
+      max-width: 420px;
+      margin: 32px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .title {
+      color: #2F6FB2;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .description {
+      color: #7A7A7A;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 26px;
+    }
+
+    /* ================= Data Section ================= */
+    .data-section {
+      text-align: right;
+      padding: 20px;
+      background: #f2f4f7;
+      border-radius: 10px;
+    }
+
+    .data-section h3 {
+      color: #2F6FB2;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .data-section .data-item {
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .data-section .data-item span {
+      font-weight: 700;
+    }
+
+    /* ================= Buttons ================= */
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 20px;
+      text-align: center;
+      background-color: #2F6FB2; /* اللون الأزرق */
+      color: #fff; /* النص الأبيض */
+    }
+
+    /* ================= Footer ================= */
+    .footer {
+      background: #2F6FB2;
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .footer .contact-item {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .footer .contact-item svg { width: 16px; height: 16px; fill: #fff; }
+  </style>
+</head>
+
+<body>
+
+<!-- Side Menu -->
+<aside class="side-menu" id="sideMenu">
+  <h3>القائمة الرئيسية</h3>
+  <ul>
+    <li>الخدمات</li>
+    <li>الاستعلامات</li>
+    <li>الأسئلة الشائعة</li>
+    <li>تواصل معنا</li>
+  </ul>
+</aside>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Header -->
+<header class="header">
+  <div class="menu-icon" id="menuBtn">
+    <svg viewBox="0 0 24 24">
+      <rect y="4" width="24" height="2"/>
+      <rect y="11" width="24" height="2"/>
+      <rect y="18" width="24" height="2"/>
+    </svg>
+  </div>
+  
+  <div class="logo">
+    <span>صحتي</span>
+    <span class="logo-en">Sehati</span>
+    <div class="logo-mark"></div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="container">
+  <h1 class="title">تحقق من تقرير الإجازة</h1>
+
+  <p class="description">
+    في هذه الصفحة يمكنك التحقق من بيانات تقرير الإجازة المدخلة
+  </p>
+
+  <!-- Data Section -->
+  <div class="data-section">
+    <h3>بيانات الإجازة</h3>
+    <div class="data-item">
+      <span>الاسم:</span> <span id="name"></span>
+    </div>
+    <div class="data-item">
+      <span>تاريخ إصدار تقرير الإجازة:</span> <span id="issueDate"></span>
+    </div>
+    <div class="data-item">
+      <span>تاريخ بدء الإجازة:</span> <span id="startDate"></span>
+    </div>
+    <div class="data-item">
+      <span>تاريخ انتهاء الإجازة:</span> <span id="endDate"></span>
+    </div>
+    <div class="data-item">
+      <span>مدة الإجازة (بالأيام):</span> <span id="leaveDuration"></span>
+    </div>
+    <div class="data-item">
+      <span>اسم الطبيب:</span> <span id="doctorName"></span>
+    </div>
+    <div class="data-item">
+      <span>المسمى الوظيفي:</span> <span id="jobTitle"></span>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <button class="btn" id="searchBtn">استعلام</button>
+  <button class="btn" id="backBtn">رجوع إلى الاستعلامات</button>
+</main>
+
+<!-- Footer -->
+<section class="footer">
+  <p class="about-text">
+    منصة صحة تقدم جميع المنشآت الطبية من خلال تقديم الخدمات الصحية إلكترونيًا لجميع المنشآت الطبية وتسعى إلى توحيد وأتمتة الإجراءات والخدمات بما في دوره رفع جودة الأداء وخفض التكاليف.
+  </p>
+
+  <h2 class="section-title">القائمة الرئيسية</h2>
+  <div class="line"></div>
+
+  <ul class="menu-list">
+    <li>الخدمات</li>
+    <li>الاستعلامات</li>
+    <li>الأسئلة الشائعة</li>
+    <li>تواصل معنا</li>
+  </ul>
+
+  <h2 class="section-title">تواصل معنا</h2>
+  <div class="line"></div>
+
+  <div class="contact-item">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.6.6 3.9.6.6 0 1 .4 1 1v3.5c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5c0-.6.4-1 1-1H7.5c.6 0 1 .4 1 1 0 1.3.2 2.7.6 3.9.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
+    <span>920002005</span>
+  </div>
+
+  <div class="contact-item">
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
+    <span>support@seha.sa</span>
+  </div>
+
+  <div class="contact-item">
+    <svg viewBox="0 0 24 24"><path d="M16.6 14.2c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7 0-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.2-.6.2-.2.3-.4.5-.6.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6 0-.2-.7-1.7-.9-2.3-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.2 3.2c.1.2 2.2 3.4 5.4 4.8.7.3 1.3.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+    <span>920002005</span>
+  </div>
+</section>
+
+<!-- ================= JS ================= -->
+<script>
+// Fetch stored data from LocalStorage
+const storedData = JSON.parse(localStorage.getItem("reportData"));
+
+// Display data in the page
+if (storedData) {
+  document.getElementById("name").innerText = storedData.name;
+  document.getElementById("issueDate").innerText = storedData.issueDate;
+  document.getElementById("startDate").innerText = storedData.startDate;
+  document.getElementById("endDate").innerText = storedData.endDate;
+  document.getElementById("leaveDuration").innerText = storedData.leaveDuration;
+  document.getElementById("doctorName").innerText = storedData.doctorName;
+  document.getElementById("jobTitle").innerText = storedData.jobTitle;
+} else {
+  alert("لا توجد بيانات للتحقق منها.");
+}
+
+// Toggle side menu visibility
+const menuBtn = document.getElementById("menuBtn");
+const sideMenu = document.getElementById("sideMenu");
+const overlay = document.getElementById("overlay");
+
+menuBtn.onclick = () => {
+  sideMenu.classList.add("active");
+  overlay.classList.add("active");
+};
+
+overlay.onclick = () => {
+  sideMenu.classList.remove("active");
+  overlay.classList.remove("active");
+};
+
+// Handle buttons
+document.getElementById("searchBtn").addEventListener("click", function() {
+  alert("استعلام جديد");
+});
+
+document.getElementById("backBtn").addEventListener("click", function() {
+  window.history.back();
+});
+</script>
+
+</body>
+</html>

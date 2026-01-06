@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نموذج إدخال تقرير إجازة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+<style>
+body{font-family:Cairo;background:#f2f4f7}
+.box{background:#fff;width:600px;margin:50px auto;padding:30px;border:1px solid #ccc}
+input,button{width:100%;padding:10px;margin:6px 0}
+button{background:#2F4E7A;color:#fff;border:none;font-size:16px}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>إدخال بيانات التقرير</h2>
+
+<!-- نموذج إدخال البيانات -->
+<input id="nameAr" placeholder="الاسم (عربي)">
+<input id="nameEn" placeholder="Name (English)">
+<input id="nid" placeholder="رقم الهوية / الإقامة">
+<input id="natAr" placeholder="الجنسية (عربي)">
+<input id="natEn" placeholder="Nationality (English)">
+<input id="workAr" placeholder="جهة العمل (عربي)">
+<input id="workEn" placeholder="Employer (English)">
+<input id="posAr" placeholder="المسمى الوظيفي (عربي)">
+<input id="posEn" placeholder="Position (English)">
+<input id="docAr" placeholder="اسم الممارس (عربي)">
+<input id="docEn" placeholder="Practitioner (English)">
+<input id="durAr" placeholder="مدة الإجازة (عربي)">
+<input id="durEn" placeholder="Leave Duration (English)">
+<input id="inDate" placeholder="تاريخ الدخول">
+<input id="outDate" placeholder="تاريخ الخروج">
+
+<button onclick="submitForm()">توليد التقرير</button>
+</div>
+
+<script>
+function submitForm(){
+  const data = {
+    id: "GSL" + Date.now(),
+    nameAr: document.getElementById('nameAr').value,
+    nameEn: document.getElementById('nameEn').value,
+    nid: document.getElementById('nid').value,
+    natAr: document.getElementById('natAr').value,
+    natEn: document.getElementById('natEn').value,
+    workAr: document.getElementById('workAr').value,
+    workEn: document.getElementById('workEn').value,
+    posAr: document.getElementById('posAr').value,
+    posEn: document.getElementById('posEn').value,
+    docAr: document.getElementById('docAr').value,
+    docEn: document.getElementById('docEn').value,
+    durAr: document.getElementById('durAr').value,
+    durEn: document.getElementById('durEn').value,
+    inDate: document.getElementById('inDate').value,
+    outDate: document.getElementById('outDate').value,
+    issueDate: new Date().toLocaleDateString(),
+    time: new Date().toLocaleString(),
+  };
+
+  // تخزين البيانات في LocalStorage
+  localStorage.setItem("reportData", JSON.stringify(data));
+
+  // الانتقال لصفحة التقرير
+  window.location.href = "report.html";
+}
+</script>
+
+</body>
+</html>

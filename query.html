@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الاستعلام عن الإجازات المرضية | صحتي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{margin:0;background:#fff;color:#333}
+
+/* Header */
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:14px 20px;
+ border-bottom:1px solid #eee
+}
+.menu-icon{cursor:pointer}
+.menu-icon svg{width:26px;height:26px;fill:#2F6FB2}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700}
+
+/* Side Menu */
+.side-menu{
+ position:fixed;
+ top:0;left:-260px;
+ width:260px;height:100%;
+ background:#2F6FB2;color:#fff;
+ padding:20px;transition:.3s;
+ z-index:1001
+}
+.side-menu.active{left:0}
+.side-menu ul{list-style:none;padding:0}
+.side-menu li{
+ padding:14px 0;
+ border-bottom:1px solid rgba(255,255,255,.3)
+}
+.overlay{
+ position:fixed;inset:0;
+ background:rgba(0,0,0,.4);
+ display:none;z-index:1000
+}
+.overlay.active{display:block}
+
+/* Main */
+.container{
+ max-width:420px;
+ margin:32px auto;
+ padding:0 20px;
+ text-align:center
+}
+.title{
+ color:#2F6FB2;
+ font-size:26px;
+ font-weight:700;
+ margin-bottom:14px
+}
+.description{
+ color:#777;
+ font-size:14px;
+ line-height:1.8;
+ margin-bottom:26px
+}
+.form input{
+ width:100%;
+ padding:12px 14px;
+ margin-bottom:6px;
+ border-radius:8px;
+ border:1px solid #ddd;
+ font-size:14px
+}
+.error{
+ color:#E53935;
+ font-size:12px;
+ text-align:right;
+ margin-bottom:10px;
+ display:none
+}
+.btn{
+ width:100%;
+ padding:12px;
+ border-radius:8px;
+ border:none;
+ font-size:14px;
+ font-weight:600;
+ cursor:pointer;
+ margin-bottom:10px
+}
+.primary{background:#2F6FB2;color:#fff}
+.secondary{
+ background:#2F6FB2;
+ color:#fff;
+ border:1px solid #2F6FB2
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="side-menu" id="sideMenu">
+ <h3>القائمة الرئيسية</h3>
+ <ul>
+  <li>الخدمات</li>
+  <li>الاستعلامات</li>
+  <li>الأسئلة الشائعة</li>
+  <li>تواصل معنا</li>
+ </ul>
+</aside>
+
+<header class="header">
+ <div class="menu-icon" id="menuBtn">
+  <svg viewBox="0 0 24 24">
+   <rect y="4" width="24" height="2"/>
+   <rect y="11" width="24" height="2"/>
+   <rect y="18" width="24" height="2"/>
+  </svg>
+ </div>
+ <div class="logo">صحتي | Sehati</div>
+</header>
+
+<main class="container">
+ <h1 class="title">الإجازات المرضية</h1>
+
+ <p class="description">
+  خدمة الاستعلام عن الإجازات المرضية تتيح لك الاستعلام
+  عن حالة طلبك وطباعة التقرير عند التحقق من البيانات
+ </p>
+
+ <form id="queryForm" class="form">
+  <input id="serviceCode" type="text" placeholder="رمز الخدمة">
+  <div id="serviceError" class="error"></div>
+
+  <input id="idNumber" type="text" placeholder="رقم الهوية / الإقامة">
+  <div id="idError" class="error"></div>
+
+  <button class="btn primary" type="submit">استعلام</button>
+  <button class="btn secondary" type="button" onclick="history.back()">رجوع</button>
+ </form>
+</main>
+
+<script>
+/* القائمة الجانبية */
+menuBtn.onclick = ()=>{
+ sideMenu.classList.add("active")
+ overlay.classList.add("active")
+}
+overlay.onclick = ()=>{
+ sideMenu.classList.remove("active")
+ overlay.classList.remove("active")
+}
+
+/* بيانات صحيحة من التقرير */
+const correctServiceCode = localStorage.getItem("serviceCode")
+const correctIdNumber = localStorage.getItem("idNumber")
+
+/* الاستعلام */
+document.getElementById("queryForm").addEventListener("submit", e=>{
+ e.preventDefault()
+
+ let ok = true
+
+ serviceError.style.display = "none"
+ idError.style.display = "none"
+
+ if(serviceCode.value.trim()===""){
+  serviceError.innerText="يرجى إدخال رمز الخدمة"
+  serviceError.style.display="block"
+  ok=false
+ }
+ else if(serviceCode.value !== correctServiceCode){
+  serviceError.innerText="رمز الخدمة غير صحيح"
+  serviceError.style.display="block"
+  ok=false
+ }
+
+ if(idNumber.value.trim()===""){
+  idError.innerText="يرجى إدخال رقم الهوية"
+  idError.style.display="block"
+  ok=false
+ }
+ else if(idNumber.value !== correctIdNumber){
+  idError.innerText="رقم الهوية غير صحيح"
+  idError.style.display="block"
+  ok=false
+ }
+
+ if(ok){
+  window.location.href = "verify.html"
+ }
+})
+</script>
+
+</body>
+</html>
